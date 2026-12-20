@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Astonishing Web Slinger v163 — Full Campaign</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Astonishing Web Slinger v164 — Full Campaign</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#8dd4fb;font-family:Arial,sans-serif;color:white}canvas{display:block;width:100%;height:100%}.hud,.help{position:fixed;top:14px;padding:14px;border-radius:12px;background:#142e48e8;font-size:12px;line-height:1.7}.hud{left:14px;min-width:252px;box-shadow:0 6px 24px #183b5066}.hud .formula{font-size:12px;color:#e4fbff;padding:7px 0}.hud .mini{opacity:.67;font-size:10px}.help{right:14px;background:#f0f9ffef;color:#28435a;font-size:13px}.help b{color:#c43754}.hud strong{font-size:16px}.value{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff24}.state{color:#80e7f4;font-weight:bold}.buttons{position:fixed;left:16px;bottom:14px;display:flex;gap:8px}.buttons button{background:#1b3d59;color:white;border:1px solid #ffffff88;border-radius:10px;padding:13px;cursor:pointer;font-weight:bold;touch-action:none}.buttons button.active{background:#c13b59}.tip{position:fixed;top:27%;left:50%;transform:translateX(-50%);font-size:clamp(18px,3vw,34px);font-weight:900;text-shadow:0 2px 7px #315976;white-space:nowrap;pointer-events:none}.warn{position:fixed;bottom:80px;left:16px;color:white;background:#902d44;display:none;padding:10px}@media(max-width:680px){.hud{font-size:10px;min-width:145px;padding:8px}.help{font-size:10px;max-width:155px;padding:8px}.buttons button{padding:9px;font-size:11px}}
  .hud{top:10px;left:10px;min-width:0;width:225px;padding:9px 11px;border:1px solid #ff882a88;background:#142536cb;font-size:11px;line-height:1.4;pointer-events:none}.hud strong{font-size:12px;color:#ff9c31;letter-spacing:.6px}.hud .value{border-bottom:1px solid #ff993322;padding:2px 0}.hud .value b{color:#ffb259}.hud .state{color:#ffc071;font-size:10px}.hud .formula{font-size:10px;color:#ffac4a;line-height:1.5}.help,.tip{display:none!important}.buttons{opacity:.78}.hud .mini{display:none}.distance-readout{display:flex;flex-direction:column;margin:7px 0 9px;padding:8px 10px;border-radius:9px;background:#0b213b;border:1px solid #35e9ff45}.distance-readout span{font-size:10px;letter-spacing:1.25px;color:#9ceafa}.distance-readout b{font-size:27px;line-height:1.35;color:#fff}.distance-readout small{font-size:12px;color:#a1dbea} 
 #webbar{position:fixed;top:10px;left:245px;right:10px;width:auto;max-width:none;z-index:20;padding:7px 15px 8px;background:#112a3dea;color:#ddfff8;font:600 11px Arial,sans-serif;pointer-events:none;height:44px;border-radius:9px}
@@ -479,7 +479,7 @@ function smoothRemote(r){
 function activeRemotePlayers(){const now=performance.now();return [...cooperativePlayers.values()].filter(r=>r.latest&&now-r.arrival<4000);}
 function sendRoster(){for(const peer of coopPeers.values())safeCoopSend(peer.events,{t:'roster',count:1+coopPeers.size});roomStatus();}
 let roomTimer=null,joinTimer=null,helloTimer=null,signalTimer=null,joinAttempts=0,roomCount=1;
-const ROOM_PROTOCOL=163,MAX_JOIN_ATTEMPTS=4;
+const ROOM_PROTOCOL=164,MAX_JOIN_ATTEMPTS=4;
 function clearRoomTimers(){clearTimeout(roomTimer);clearTimeout(joinTimer);clearInterval(helloTimer);clearTimeout(signalTimer);roomTimer=joinTimer=helloTimer=signalTimer=null;}
 function peerClass(){return typeof window.Peer==='function'?window.Peer:typeof window.peerjs?.Peer==='function'?window.peerjs.Peer:null;}
 let peerLoadPromise=null;
@@ -582,7 +582,7 @@ async function coopStart(role,room){
  coopStatusSet('LOADING MULTIPLAYER…');
  let PeerCtor;try{PeerCtor=await loadPeerLibrary();}catch(_){stopRoom(gen,'NETWORK LIBRARY BLOCKED · CHECK INTERNET OR BROWSER');return;}
  if(gen!==coopGeneration)return;
- const host='aws-v163-four-'+room+'-host',id=role==='host'?host:'aws-v163-four-'+room+'-'+Math.random().toString(36).slice(2,11);
+ const host='aws-v164-four-'+room+'-host',id=role==='host'?host:'aws-v164-four-'+room+'-'+Math.random().toString(36).slice(2,11);
  coopStatusSet('CONNECTING TO SIGNAL SERVER…');
  let peer;try{peer=new PeerCtor(id,{debug:0,secure:true});}catch(_){stopRoom(gen,'SIGNAL SERVER COULD NOT START');return;}coopPeer=peer;
  signalTimer=setTimeout(()=>stopRoom(gen,'SIGNAL SERVER TIMEOUT · CHECK INTERNET AND RETRY'),15000);
@@ -1854,12 +1854,12 @@ function rollTuck(q){const u=clamp(Math.min(q/.25,(1-q)/.32),0,1);return u*u*(3-
 function rollPhase(trick,q){const z=clamp(q,0,1)*(trick.phase.length-1),i=Math.floor(z);return i>=trick.phase.length-1?1:trick.phase[i]+(trick.phase[i+1]-trick.phase[i])*(z-i);}
 function beginSwingRoll(rope=web,randomRoll=Math.random){
  aerialTrick=null;
- if(!rope||ragdoll.active||p.grounded||rope.L<850||rope.arcTravel<Math.PI*.92||p.vy>-160)return false;
+ if(!rope||ragdoll.active||p.grounded||rope.L<760||rope.arcTravel<Math.PI*.82||p.vy>-95)return false;
  const speed=Math.hypot(p.vx,p.vy),arc=rope.arcTravel,full=arc>=Math.PI*2;
- if(speed<1050||time-(rope.attachedAt??time)<.65)return false;
+ if(speed<950||time-(rope.attachedAt??time)<.55)return false;
  const power=clamp((speed-1050)/2100,0,1),length=clamp((rope.L-850)/1500,0,1);
  // A full revolution is much more likely to earn a trick, but never guaranteed.
- const chance=full?.42+.18*power+.16*length:.06+.09*power+.07*length;
+ const chance=full?.56+.18*power+.14*length:.13+.13*power+.09*length;
  if(randomRoll()>=chance)return false;
  const duration=clamp(1.12-.34*power-.08*clamp(Math.abs(rope.omega||0)/4,0,1),.70,1.12);
  // L=I*omega: use a smooth tuck to reduce moment of inertia, then extend to slow the roll.
@@ -1871,6 +1871,7 @@ function beginSwingRoll(rope=web,randomRoll=Math.random){
  aerialTrick={start:time,duration,turns:1,direction:-1,launchSpeed:speed,phase,baseRot:rig.lastRot??rig.rot??0};
  return true;
 }
+function swingLegLift(rope){if(!rope)return {lift:0,side:1};const theta=Math.atan2(Math.sin(rope.theta),Math.cos(rope.theta)),abs=Math.abs(theta),u=clamp((abs-.30)/1.00,0,1),up=Math.sin(theta)*(rope.omega||0)>=0;return {lift:up?u*u*(3-2*u):0,side:Math.sign(theta||rope.omega||1)};}
 function launch(){if(!web||dead)return;shiftHeld=false;tension=0;
  // Release after a partial swing, then catch the next building within 3 seconds.
  // Spinning on a single anchor does not count as a chain.
@@ -1897,7 +1898,7 @@ function launch(){if(!web||dead)return;shiftHeld=false;tension=0;
  if(speed>1){p.vx=v.vx*boosted/speed*RELEASE_MOMENTUM_SCALE;p.vy=v.vy*boosted/speed*RELEASE_MOMENTUM_SCALE;}
  else {p.vx=v.vx*RELEASE_MOMENTUM_SCALE;p.vy=v.vy*RELEASE_MOMENTUM_SCALE;}
  if(rotations>0)say('SPIN RELEASE · '+rotations+' LAP'+(rotations===1?'':'S')+' · +'+Math.round(spinBoost*100)+'%',.7);
- releaseData={time,fromX:p.x,fromY:p.y,vx:p.vx,vy:p.vy,boost:v.factor,speed:Math.hypot(p.vx,p.vy)};
+ releaseData={time,fromX:p.x,fromY:p.y,vx:p.vx,vy:p.vy,boost:v.factor,speed:Math.hypot(p.vx,p.vy),...swingLegLift(web)};
  beginSwingRoll();
  web=null;if(rotations===0)say('LAUNCH',.35);
 }
@@ -2154,6 +2155,14 @@ function elasticPullForce(strands,age,reelTime,stiffness,damping,maxPerStrand){
  }
  return {ax,ay,stretch,near};
 }
+function directedPull(target,force,maxAccel,maxSpeed,dt){
+ const dx=target.x-p.x,dy=target.y-p.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
+ const along=Math.max(0,p.vx*ux+p.vy*uy);
+ const tension=clamp(force.ax*ux+force.ay*uy,0,maxAccel);
+ const speed=Math.min(maxSpeed,along+tension*dt);
+ p.vx=ux*speed;p.vy=uy*speed;
+ return {distance:d,ux,uy,speed};
+}
 function recordPullRelease(target){const dx=target.x-p.x,dy=target.y-p.y,d=Math.hypot(dx,dy)||1;releaseData={time,fromX:p.x,fromY:p.y,vx:p.vx,vy:p.vy,sling:true,ux:dx/d,uy:dy/d};}
 function executeRightGesture(n,targetScreen){
  if(!started||dead)return;
@@ -2344,7 +2353,7 @@ function returnToBlackSuitCity(){
    const el=document.querySelector('#'+id);if(el)el.style.visibility='';
  }
  document.querySelector('#stageInfo').textContent='ACT IV · ELECTRO SHOWDOWN · 30 HP EACH';
- document.title='The Astonishing Web Slinger v163 — Full Campaign';
+ document.title='The Astonishing Web Slinger v164 — Full Campaign';
  say('ELECTRO SHOWDOWN · WEB BALLS AND F KICKS · 30 HP EACH!',4);
  // The parent window must regain keyboard focus after the child iframe goes.
  document.body.tabIndex=-1;document.body.focus({preventScroll:true});
@@ -2974,19 +2983,16 @@ function step(dt){
    if(speed>cap){p.vx*=cap/speed;p.vy*=cap/speed;}
    if(r.elapsed>3.0)roofGrapple=null;
  }
+ let directionalPull=false;
  if(pullSelf){
    const a=pullSelf;
    if(a.mode==='slingshot'){
      // Contract the web's natural length rapidly, then let tension accelerate the body.
-     // Forces act along each real anchor; no forced direction reset or minimum launch impulse.
-     a.elapsed+=dt;
+     // Both webs pull along the selected target ray. Remove lateral drift only while reeling.
+     a.elapsed+=dt;directionalPull=true;
      const force=elasticPullForce(a.anchors,a.elapsed,.21,24*tune.slingshot,3.2,7000*tune.slingshot);
-     let ax=force.ax,ay=force.ay,mag=Math.hypot(ax,ay),cap=9800*tune.slingshot;
-     if(mag>cap){ax*=cap/mag;ay*=cap/mag;}
-     p.vx+=ax*dt;p.vy+=ay*dt;
-     const v=Math.hypot(p.vx,p.vy),limit=a.dual?2350:2150;
-     if(v>limit){p.vx=p.vx/v*limit;p.vy=p.vy/v*limit;}
-     if(force.near===a.anchors.length||(a.elapsed>.30&&force.stretch<10)||a.elapsed>=.64){
+     const motion=directedPull(a.target||a.anchors[0],force,9800*tune.slingshot,a.dual?2350:2150,dt);
+     if(motion.distance<=100+motion.speed*dt||force.near===a.anchors.length||(a.elapsed>.30&&force.stretch<10)||a.elapsed>=.64){
        rememberPullStrands();recordPullRelease(a.target);pullSelf=null;
        say(a.dual?'DUAL SLINGSHOT RELEASE':'SLINGSHOT RELEASE',.48);
      }
@@ -2999,7 +3005,7 @@ function step(dt){
  }
 
  const oldX=p.x,oldY=p.y;
- if(dHeld && !web && !sling && !pullSelf && jumpPrepUntil<0){
+ if(dHeld && !directionalPull && !web && !sling && !pullSelf && jumpPrepUntil<0){
    p.vx=Math.min(p.grounded?530:800,p.vx+(p.grounded?1050:230)*dt);
  }
  if(p.grounded){
@@ -3043,8 +3049,8 @@ function step(dt){
    p.vx=anchorVX+effectiveL*web.omega*Math.cos(web.theta);
    p.vy=anchorVY-effectiveL*web.omega*Math.sin(web.theta);
   }else if(!sling){
-   updateImpactRecovery(dt);
-   if(webWingsActive){
+   if(!directionalPull)updateImpactRecovery(dt);
+   if(directionalPull){p.x+=p.vx*dt;p.y+=p.vy*dt;}else if(webWingsActive){
      // Twice the player's observed average forward travel speed, with soft lift and aerodynamic drag.
      const averagePxPerSecond=(Math.max(0,flightDistance-(TEST_POST_VULTURE?15000:0))*PX)/Math.max(4,time);
      const targetVX=clamp(2*Math.max(280,averagePxPerSecond),560,2400);
@@ -3543,11 +3549,12 @@ function drawRig(x,y){
     // hands together overhead, compact hang on descent, knee drive through the bottom,
     // then an open launch-ready shape on ascent.
     const omega=web.omega||0;
-    const comingDown=web.theta*omega<0;
-    const absTheta=Math.abs(web.theta);
+    const theta=Math.atan2(Math.sin(web.theta),Math.cos(web.theta));
+    const comingDown=Math.sin(theta)*omega<0;
+    const absTheta=Math.abs(theta);
     const arc=Math.min(1,absTheta/1.18);
     const trough=Math.max(0,1-absTheta/.50);
-    const crest=Math.max(0,(absTheta-.45)/.85);
+    const crest=clamp((absTheta-.45)/.85,0,1);
     const dir=Math.sign(omega||1);
     // Two-hand overhead grip.
     target.la=2.92+0.10*dir;
@@ -3555,8 +3562,8 @@ function drawRig(x,y){
     target.le=.12-.20*trough;
     target.re=-.10+.16*trough;
     // Torso compresses slightly at the bottom and leans into the arc.
-    target.body=-.20-.38*trough+0.20*web.theta;
-    target.head=-0.04*web.theta;
+    target.body=-.20-.38*trough+0.20*theta;
+    target.head=-0.04*theta;
     if(comingDown){
       // Legs trail and fold softly behind while descending.
       target.ll=-.34+.22*arc+1.28*trough;
@@ -3576,6 +3583,13 @@ function drawRig(x,y){
     target.ll+=.30*pump;target.rl-=.38*pump;
     target.lk-=.18*pump;target.rk+=.10*pump;
     target.body+=.10*pump;
+    // Both legs sweep forward and upward on the ascending arc, with a slight stagger.
+    const {lift,side}=swingLegLift(web);
+    target.ll=angleBlend(target.ll,side*1.93,lift);
+    target.rl=angleBlend(target.rl,side*1.65,lift);
+    target.lk=angleBlend(target.lk,side*.39,lift);
+    target.rk=angleBlend(target.rk,side*.66,lift);
+    target.body+=side*.16*lift;
     // Secondary looseness.
     target.la+=.06*Math.sin(time*3.0+.2);target.ra+=.05*Math.sin(time*3.2+1.1);
     target.le+=.08*Math.sin(time*4.2+1.0);target.re-=.07*Math.sin(time*4.0+.4);
@@ -3606,6 +3620,7 @@ function drawRig(x,y){
       target.lk=-.72;target.rk=.32;
     }
  }
+ if(!attached&&!shooting&&!p.grounded&&!ragdoll.active&&state!=='kick'&&releaseData?.lift&&releaseT<.22){const q=releaseData.lift*(1-clamp(releaseT/.22,0,1)),side=releaseData.side;target.ll=angleBlend(target.ll,side*1.93,q);target.rl=angleBlend(target.rl,side*1.65,q);target.lk=angleBlend(target.lk,side*.39,q);target.rk=angleBlend(target.rk,side*.66,q);}
  const rolling=!!aerialTrick&&!attached&&!shooting&&!p.grounded&&!flipping&&!webWingsActive&&!ragdoll.active&&state!=='kick'&&state!=='climb'&&!pullSelf&&!sling;
  if(rolling){
     const q=clamp((time-aerialTrick.start)/aerialTrick.duration,0,1),tuck=rollTuck(q);
@@ -4301,14 +4316,9 @@ function whCombat(a,dt,ox,oy){whSyncBosses(a);if(a.phase!=='fight')return;const 
 if(a.zip){
  const k=a.zip;k.age+=dt;
  const f=elasticPullForce(k.anchors,k.age,.21,22,3.5,7200);
- let ax=f.ax,ay=f.ay+G*.35,totalStretch=f.stretch,near=f.near;
- // A dual web has two force vectors, but shares the same safe maximum speed.
- const mag=Math.hypot(ax,ay);if(mag>9600){ax*=9600/mag;ay*=9600/mag;}
- p.vx+=ax*dt;p.vy+=ay*dt;
- const speed=Math.hypot(p.vx,p.vy),cap=k.count===2?1950:1800;
- if(speed>cap){p.vx*=cap/speed;p.vy*=cap/speed;}
+ const motion=directedPull(k,f,9600,k.count===2?1950:1800,dt);
  p.x+=p.vx*dt;p.y+=p.vy*dt;
- if(near===k.count||(k.age>.30&&totalStretch<12)||time>k.until){recordPullRelease(k);a.zip=null;a.detach=time+.12;}
+ if(motion.distance<=85+motion.speed*dt||f.near===k.count||(k.age>.30&&f.stretch<12)||time>k.until){recordPullRelease(k);a.zip=null;a.detach=time+.12;}
 }
 else if(a.kick){a.surface=null;const k=a.kick;const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;k.age+=dt;const windup=k.melee?.13:.09;const radial=p.vx*ux+p.vy*uy,force=k.age<windup?0:.64*clamp((k.melee?65:42)*Math.max(0,d-k.L)-2.1*radial,0,19000);p.vx+=ux*force*dt;p.vy+=(uy*force+G*.18)*dt;const speed=Math.hypot(p.vx,p.vy);const cap=k.melee?950:2000;if(speed>cap){p.vx*=cap/speed;p.vy*=cap/speed;}const nx=p.x+p.vx*dt,ny=p.y+p.vy*dt;if(k.age>=windup&&(d<55||segmentT(p.x,p.y,nx,ny,b.x,b.y,55)!==null)){p.x=b.x-ux*55;p.y=b.y-uy*55;a.impact={x:b.x-ux*24,y:b.y-uy*24,until:time+.22};const closing=Math.max(0,(p.vx-b.vx)*ux+(p.vy-b.vy)*uy),impulse=75*105/(75+105)*1.25*Math.max(350,closing);const bvx=b.vx,bvy=b.vy;const pvx=p.vx,pvy=p.vy;a.kick=false;whBossDamage(k.melee?6:8,ux,uy);if(a.phase==='escape'){if(k.claw)clawStrike(b,ux,uy,2350);return;}b.vx=bvx+ux*impulse/105;b.vy=bvy+uy*impulse/105-110;b.airUntil=time+.55;if(k.claw){clawStrike(b,ux,uy,2350);b.stun=time+1.2;b.airUntil=time+.9;}p.vx=pvx-ux*impulse/75-ux*180;p.vy=pvy-uy*impulse/75-uy*180-180;a.detach=time+.55;startRagdoll(.65);cameraShake=22;}else if(k.age>2.75){a.kick=false;}else{p.x=nx;p.y=ny;}}
 else if(web){a.surface=null;
