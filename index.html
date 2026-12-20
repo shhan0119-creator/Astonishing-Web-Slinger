@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Astonishing Web Slinger v163 — Full Campaign</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Astonishing Web Slinger v169 — Full Campaign</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#8dd4fb;font-family:Arial,sans-serif;color:white}canvas{display:block;width:100%;height:100%}.hud,.help{position:fixed;top:14px;padding:14px;border-radius:12px;background:#142e48e8;font-size:12px;line-height:1.7}.hud{left:14px;min-width:252px;box-shadow:0 6px 24px #183b5066}.hud .formula{font-size:12px;color:#e4fbff;padding:7px 0}.hud .mini{opacity:.67;font-size:10px}.help{right:14px;background:#f0f9ffef;color:#28435a;font-size:13px}.help b{color:#c43754}.hud strong{font-size:16px}.value{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff24}.state{color:#80e7f4;font-weight:bold}.buttons{position:fixed;left:16px;bottom:14px;display:flex;gap:8px}.buttons button{background:#1b3d59;color:white;border:1px solid #ffffff88;border-radius:10px;padding:13px;cursor:pointer;font-weight:bold;touch-action:none}.buttons button.active{background:#c13b59}.tip{position:fixed;top:27%;left:50%;transform:translateX(-50%);font-size:clamp(18px,3vw,34px);font-weight:900;text-shadow:0 2px 7px #315976;white-space:nowrap;pointer-events:none}.warn{position:fixed;bottom:80px;left:16px;color:white;background:#902d44;display:none;padding:10px}@media(max-width:680px){.hud{font-size:10px;min-width:145px;padding:8px}.help{font-size:10px;max-width:155px;padding:8px}.buttons button{padding:9px;font-size:11px}}
  .hud{top:10px;left:10px;min-width:0;width:225px;padding:9px 11px;border:1px solid #ff882a88;background:#142536cb;font-size:11px;line-height:1.4;pointer-events:none}.hud strong{font-size:12px;color:#ff9c31;letter-spacing:.6px}.hud .value{border-bottom:1px solid #ff993322;padding:2px 0}.hud .value b{color:#ffb259}.hud .state{color:#ffc071;font-size:10px}.hud .formula{font-size:10px;color:#ffac4a;line-height:1.5}.help,.tip{display:none!important}.buttons{opacity:.78}.hud .mini{display:none}.distance-readout{display:flex;flex-direction:column;margin:7px 0 9px;padding:8px 10px;border-radius:9px;background:#0b213b;border:1px solid #35e9ff45}.distance-readout span{font-size:10px;letter-spacing:1.25px;color:#9ceafa}.distance-readout b{font-size:27px;line-height:1.35;color:#fff}.distance-readout small{font-size:12px;color:#a1dbea} 
 #webbar{position:fixed;top:10px;left:245px;right:10px;width:auto;max-width:none;z-index:20;padding:7px 15px 8px;background:#112a3dea;color:#ddfff8;font:600 11px Arial,sans-serif;pointer-events:none;height:44px;border-radius:9px}
@@ -86,13 +86,13 @@ body.warehouse-mode #mobileControls button svg{display:none}body.warehouse-mode 
  <div class="guideTop"><h2>SWING CITY · FULL CAMPAIGN GUIDE</h2><button id="guideClose">Close ✕</button></div>
  <p><strong>Mission:</strong> Black-suit test: start immediately after subway. Original campaign: defeat Vulture at 5 km, Green Goblin 5 km later, then swing 5 km to enter the underground subway and fight Lizard. Defeat Lizard to unlock the black suit, climb 1.5 km through the sewage shaft, and return to the city to fight Electro.</p>
  <div class="steps">
- <div class="step"><strong>STAGE 1 — CITY ESCAPE · 0–5 km</strong><span>Space starts your leap. Left-click a real building to shoot a web, left-click again to catch it, then Space to release. Lizard is always hunting you.</span></div>
+ <div class="step"><strong>STAGE 1 — CITY ESCAPE · 0–5 km</strong><span>Space starts your leap. Click or tap a real building to deploy a web. Wait to choose its length, click or tap again to lock the pendulum, then Space to release. Lizard is always hunting you.</span></div>
  <div class="step"><strong>STAGE 2 — VULTURE</strong><span>Web Vulture’s wings and press F. The finisher preserves your momentum and unlocks right-click attacks/slingshots.</span></div>
  <div class="step"><strong>STAGE 3 — GREEN GOBLIN</strong><span>Travel another 5 km after Vulture. Green Goblin has 15 HP. Web balls deal 1 damage; F kicks deal 2. Dodge talons and pumpkin bombs.</span></div>
  <div class="step"><strong>STAGE 4 — SUBWAY & BLACK SUIT</strong><span>Green Goblin defeat unlocks Web Wings immediately. Gain altitude, press T to glide at twice your average speed. Wings recharge for 42 seconds after activation. Swing 5 km after Vulture to reach the subway showdown; defeat Lizard, climb the sewage shaft and fight Electro in the city.</span></div>
  </div>
  <h3>Controls</h3><table><thead><tr><th>Input</th><th>Action</th><th>Availability</th></tr></thead><tbody>
- <tr><td><kbd>Left click</kbd></td><td>Launch / catch normal building web; aim at Goblin/Vulture to attach</td><td>Always</td></tr>
+ <tr><td><kbd>Left click</kbd></td><td>First click deploys; second click locks the current web length. Aim at Goblin/Vulture to attach.</td><td>Always</td></tr>
  <tr><td><kbd>Space</kbd></td><td>Jump, release web, or fold web wings</td><td>Always</td></tr>
  <tr><td><kbd>D</kbd></td><td>Run forward or climb obstacle wall</td><td>Always</td></tr>
  <tr><td><kbd>D + Space</kbd></td><td>Climb wall 3× faster</td><td>On wall</td></tr>
@@ -1878,23 +1878,27 @@ function swingTangentialVelocity(){
 // No extra linear impulse: translational momentum and gravity remain in the swing engine.
 function rollTuck(q){const u=clamp(Math.min(q/.18,(1-q)/.29),0,1);return u*u*(3-2*u);}
 function rollPhase(trick,q){const z=clamp(q,0,1)*(trick.phase.length-1),i=Math.floor(z);return i>=trick.phase.length-1?1:trick.phase[i]+(trick.phase[i+1]-trick.phase[i])*(z-i);}
-function beginSwingRoll(rope=web,randomRoll=Math.random){
+function beginSwingRoll(rope=web){
  aerialTrick=null;
- if(!rope||ragdoll.active||p.grounded||rope.L<850||rope.arcTravel<Math.PI*.92||p.vy>-160)return false;
- const speed=Math.hypot(p.vx,p.vy),arc=rope.arcTravel,full=arc>=Math.PI*2;
- if(speed<1050||time-(rope.attachedAt??time)<.65)return false;
- const power=clamp((speed-1050)/2100,0,1),length=clamp((rope.L-850)/1500,0,1);
- // A full revolution is much more likely to earn a trick, but never guaranteed.
- const chance=full?.78+.12*power+.09*length:.30+.15*power+.12*length;
- if(randomRoll()>=chance)return false;
- const duration=clamp(1.38-.24*power-.06*clamp(Math.abs(rope.omega||0)/4,0,1),1.04,1.38);
+ if(!rope||ragdoll.active||p.grounded)return false;
+ // Qualify the trick by actual launch momentum and the height of the jump,
+ // rather than a random chance or the chosen airborne hit-pose style.
+ const speed=Math.hypot(p.vx,p.vy),up=Math.max(0,-p.vy),arc=rope.arcTravel||0;
+ const ascentBudget=up/Math.max(1,G+.00013*speed*up);
+ const heightEstimate=.5*up*ascentBudget;
+ // About 10.5 m of additional ascent (20 px/m), plus a real swing arc.
+ // Small hops, low horizontal releases and descending releases stay natural.
+ if(speed<1100||up<650||arc<.65||rope.L<300||heightEstimate<210||ascentBudget<.80)return false;
+ // Finish the full turn before the apex, with time to unfold into the dive.
+ const duration=clamp(ascentBudget*.73,.58,1.22);
+ const kind=heightEstimate>=430?'roll':'flip';
  // L=I*omega: use a smooth tuck to reduce moment of inertia, then extend to slow the roll.
  // Integrate reciprocal inertia with mild air damping and normalize to one full rotation.
  const phase=[0],n=64;let sum=0;
  for(let i=0;i<n;i++){const q=(i+.5)/n,I=1-.68*rollTuck(q);sum+=Math.exp(-.16*q)/I/n;phase.push(sum);}
  for(let i=1;i<=n;i++)phase[i]/=sum;
  flipStart=-100;pendingFlip=false;leanDiveStart=-100;
- aerialTrick={start:time,duration,turns:1,direction:-1,launchSpeed:speed,phase,baseRot:rig.lastRot??rig.rot??0};
+ aerialTrick={start:time,duration,turns:1,direction:-1,kind,launchSpeed:speed,phase,baseRot:rig.lastRot??rig.rot??0};
  return true;
 }
 function launch(){if(!web||dead)return;shiftHeld=false;tension=0;
@@ -1923,7 +1927,7 @@ function launch(){if(!web||dead)return;shiftHeld=false;tension=0;
  if(speed>1){p.vx=v.vx*boosted/speed*RELEASE_MOMENTUM_SCALE;p.vy=v.vy*boosted/speed*RELEASE_MOMENTUM_SCALE;}
  else {p.vx=v.vx*RELEASE_MOMENTUM_SCALE;p.vy=v.vy*RELEASE_MOMENTUM_SCALE;}
  if(rotations>0)say('SPIN RELEASE · '+rotations+' LAP'+(rotations===1?'':'S')+' · +'+Math.round(spinBoost*100)+'%',.7);
- releaseData={time,fromX:p.x,fromY:p.y,vx:p.vx,vy:p.vy,boost:v.factor,speed:Math.hypot(p.vx,p.vy),swingRelease:true};
+ releaseData={time,fromX:p.x,fromY:p.y,vx:p.vx,vy:p.vy,boost:v.factor,speed:Math.hypot(p.vx,p.vy),swingRelease:true,grip:rig.grip||1,style:Math.floor(Math.random()*3),baseRot:rig.lastRot??rig.rot??0};
  beginSwingRoll();
  web=null;if(rotations===0)say('LAUNCH',.35);
 }
@@ -2015,45 +2019,23 @@ function spaceAction(){
  if(extending){extending=null;releaseData=null;}
  if(p.grounded)jump();
 }
-function mouseWebAction(autoLock=false){if(!started||dead)return;if(extending)lockWeb();else{startWeb(autoLock);if(autoLock&&extending)lockWeb();}}
-// A rapid pair of left clicks while *rising on an existing pendulum* redirects
-// the angular motion backwards while retaining most of its speed. Do not use
-// the first click to delete the web until the double-click window has elapsed.
+// Classic two-click pendulum: deploy the strand first, then lock its
+// current distance on the next click. The delay between clicks is up to
+// the player; moving freely in between is what changes the rope length.
+function mouseWebAction(mobileAssist=false){
+ if(!started||dead)return;
+ if(extending){lockWeb();return;}
+ startWeb(mobileAssist);
+ if(extending)say('WEB DEPLOYED · CLICK / TAP AGAIN TO LOCK LENGTH',.8);
+}
+// Retain the legacy timer fields for existing reset/blur cleanup, but
+// never let a fast second left click trigger the old arc-reversal gesture.
 let reverseClickTimer=null,reverseCandidateWeb=null,reverseClickAt=-100;
-function leftSwingInput(autoLock=false){
+function leftSwingInput(mobileAssist=false){
  if(whAim())return;
  if(!started||dead)return;
- const now=performance.now()/1000;
- if(reverseClickTimer!==null && reverseCandidateWeb===web && web && now-reverseClickAt<=.34){
-   clearTimeout(reverseClickTimer);reverseClickTimer=null;reverseCandidateWeb=null;
-   // Arc reversal: the direction changes without losing the accumulated speed.
-   // This is an intentionally arcade-style maneuver, not passive-pendulum physics.
-   const oldOmega=web.omega;
-   const originalSpeed=Math.max(Math.abs(oldOmega),Math.hypot(p.vx,p.vy)/Math.max(60,web.L));
-   const direction=oldOmega===0?(p.vx>=0?1:-1):Math.sign(oldOmega);
-   web.omega=-direction*Math.min(18.525,originalSpeed*.94);
-   const movingAnchorVX=web.kind==='electro'?electro.vx:(web.kind==='vulture'&&vulture)?vulture.vx:0;
-   const movingAnchorVY=web.kind==='electro'?electro.vy:(web.kind==='vulture'&&vulture)?vulture.vy:0;
-   p.vx=movingAnchorVX+web.L*web.omega*Math.cos(web.theta);
-   p.vy=movingAnchorVY-web.L*web.omega*Math.sin(web.theta);
-   swingDirection=Math.sign(web.omega);swingContinuity*=.8;
-   say('REVERSE SWING · MOMENTUM RETAINED',.65);
-   return;
- }
- // Only reserve the gesture when an active web is ascending. On all other
- // states, retain the existing click-to-shoot and click-to-lock response.
- if(web && !extending && p.vy< -35 && Math.abs(web.omega)>.07){
-   if(reverseClickTimer!==null){clearTimeout(reverseClickTimer);reverseClickTimer=null;}
-   reverseCandidateWeb=web;reverseClickAt=now;
-   reverseClickTimer=setTimeout(()=>{
-     reverseClickTimer=null;
-     const expected=reverseCandidateWeb;reverseCandidateWeb=null;
-     if(expected && web===expected && !dead)mouseWebAction(autoLock);
-   },300);
-   return;
- }
  if(reverseClickTimer!==null){clearTimeout(reverseClickTimer);reverseClickTimer=null;reverseCandidateWeb=null;}
- mouseWebAction(autoLock);
+ mouseWebAction(mobileAssist);
 }
 // Right click: a single click starts a pendulum-like pull.
 // A second rapid click in the same area converts it to a high-power ballistic slingshot.
@@ -3414,7 +3396,7 @@ function tower(b,starting=false){const x=b.x-camX,y=b.roof-camY,w=b.w;if(x>W+70|
 }
 function cloud(x,y,s){c.fillStyle='#ffffffdb';c.beginPath();c.ellipse(x,y,55*s,15*s,0,0,2*Math.PI);c.ellipse(x-22*s,y-11*s,30*s,24*s,0,0,2*Math.PI);c.ellipse(x+13*s,y-17*s,40*s,29*s,0,0,2*Math.PI);c.fill()}
 // v21 articulated stickman: blended key poses, physically driven motion, hand-origin web.
-const rig={pose:null,phase:0,lastState:'idle',hand:{x:0,y:0},rot:0,secondary:0};
+const rig={pose:null,phase:0,lastState:'idle',hand:{x:0,y:0},rot:0,secondary:0,visualWeb:null,grip:1};
 const poses={
  idle: {body:0,la:-.18,ra:.18,le:-.05,re:.05,ll:-.11,rl:.11,lk:.03,rk:-.03,head:0},
  kick: {body:.20,la:-1.95,ra:2.20,le:-.25,re:.22,ll:1.52,rl:-.55,lk:-.12,rk:.66,head:-.08},
@@ -3559,54 +3541,53 @@ function drawRig(x,y){
     target.lk=-.90+Math.sin(t*6.1+1.3)*amp*.4;
     target.rk=.87-Math.sin(t*5.7+.7)*amp*.4;
  }
- // Swing clips: reach with one/two hands, hips bend under the rope, legs trail on descent,
- // tuck through the lowest point, then extend as the body rises out of the arc.
- if(attached){
-    // Polished swing cycle inspired by the provided references:
-    // hands together overhead, compact hang on descent, knee drive through the bottom,
-    // then an open launch-ready shape on ascent.
-    const omega=web.omega||0;
-    const comingDown=web.theta*omega<0;
-    const absTheta=Math.abs(web.theta);
-    const arc=Math.min(1,absTheta/1.18);
-    const trough=Math.max(0,1-absTheta/.50);
-    const crest=Math.max(0,(absTheta-.45)/.85);
-    const dir=Math.sign(omega||1);
-    // Two-hand overhead grip.
-    target.la=2.92+0.10*dir;
-    target.ra=3.28+0.08*dir;
-    target.le=.12-.20*trough;
-    target.re=-.10+.16*trough;
-    // Torso compresses slightly at the bottom and leans into the arc.
-    target.body=-.24-.55*trough+0.28*web.theta;
-    target.head=-0.04*web.theta;
-    if(comingDown){
-      // Legs trail and fold softly behind while descending.
-      target.ll=-.34+.22*arc+1.28*trough;
-      target.rl=.30-.18*arc-1.16*trough;
-      target.lk=-1.02-.26*trough;
-      target.rk=1.00+.22*trough;
-    } else {
-      // As the swing rises, one knee stays bent while the other leg opens out,
-      // giving a more acrobatic, asymmetric Spider-Man-like silhouette.
-      target.ll=.62+0.95*trough-.28*crest;
-      target.rl=-.74-.28*trough+.92*crest;
-      target.lk=-.86-.52*trough+.18*crest;
-      target.rk=.82+.46*trough-.86*crest;
-      // Sweep both knees high at the upward crest, with asymmetric counterclockwise follow-through.
-      const lift=clamp((-p.vy-100)/750,0,1)*clamp(crest+.25,0,1);
-      target.ll=angleBlend(target.ll,-1.96,lift);target.rl=angleBlend(target.rl,-1.64,lift);
-      target.lk=angleBlend(target.lk,1.62,lift);target.rk=angleBlend(target.rk,1.18,lift);
-    }
-    // At the lowest point, pump the knees and hips forward to suggest momentum building.
-    const pump=Math.max(0,1-absTheta/.24);
-    target.ll+=.30*pump;target.rl-=.38*pump;
-    target.lk-=.18*pump;target.rk+=.10*pump;
-    target.body+=.10*pump;
-    // Secondary looseness.
-    target.la+=.06*Math.sin(time*3.0+.2);target.ra+=.05*Math.sin(time*3.2+1.1);
-    target.le+=.08*Math.sin(time*4.2+1.0);target.re-=.07*Math.sin(time*4.0+.4);
-    target.lk+=.06*Math.sin(time*3.1+.6);target.rk-=.06*Math.sin(time*3.0+1.5);
+ // Pendulum animation: the loaded shoulder follows the anchor while the other arm
+ // counterbalances. Use the visible rope angle (wrapped across full loops).
+ const swingPose=attached&&state==='swing'&&!webWingsActive&&!currentClawAttack();
+ let swingGrip=0,swingTrail=0;
+ if(!attached){rig.visualWeb=null;rig.swingTrail=0;rig.swingVx=null;rig.swingAt=null;}
+ if(swingPose){
+   const theta=Math.atan2(Math.sin(web.theta),Math.cos(web.theta));
+   const omega=web.omega||0,dir=Math.sign(omega||1);
+   const energy=clamp(speed/1600,0,1);
+   const low=Math.max(0,Math.cos(theta))**3;
+   const rise=ease(clamp((-p.vy+40)/600,0,1));
+   const drive=low*energy, tuck=rise*(.35+.65*energy);
+   if(rig.visualWeb!==web){
+     rig.visualWeb=web;rig.grip=(Math.abs(p.vx)>60?Math.sign(p.vx):dir)>0?-1:1;
+     rig.swingLegSide=dir;rig.swingTrail=0;rig.swingVx=p.vx;rig.swingAt=time;
+   }
+   // Keep the trailing-side hand on the web; a small deadband prevents
+   // flickering hands near the instant the horizontal motion reverses.
+   if(p.vx>100)rig.grip=-1;else if(p.vx<-100)rig.grip=1;
+   // Visual inertia: the torso and legs lag behind the loaded hand. Positive
+   // canvas rotation moves the hips LEFT, so a rightward swing needs positive lag.
+   const sampleDt=clamp(time-(rig.swingAt??time),0,.05);
+   if(sampleDt>0){
+     const ax=clamp((p.vx-(rig.swingVx??p.vx))/sampleDt,-6000,6000);
+     const travel=clamp(p.vx/1350,-1,1);
+     const acceleration=clamp(ax/4200,-1,1);
+     const load=clamp(Math.abs(web.omega)*speed/3200,0,1);
+     const desired=travel*(.32+.59*load)+acceleration*.17;
+     rig.swingTrail+=(desired-rig.swingTrail)*(1-Math.exp(-sampleDt*8.5));
+     rig.swingAt=time;rig.swingVx=p.vx;
+   }
+   swingTrail=rig.swingTrail||0;
+   swingGrip=rig.grip;
+   // Lightly curved spine, trailing legs on descent, asymmetrical knee drive on ascent.
+   target.body=-.14+.25*drive+.23*tuck-.36*swingTrail;
+   target.head=.09*dir-.16*tuck;
+   const a={la:-1.46-.20*tuck,ra:2.94,le:.36+.24*tuck,re:-.24,
+     ll:-.33-1.55*tuck-.45*drive,rl:.23+.88*tuck+.58*drive,
+     lk:.72+1.02*tuck+.30*drive,rk:-.84-.88*tuck-.22*drive};
+   // Fold the calves back underneath the raised thighs.
+   if(swingGrip>0){Object.assign(target,{la:a.la,ra:a.ra,le:a.le,re:a.re});}
+   else {Object.assign(target,{la:-a.ra,ra:-a.la,le:-a.re,re:-a.le});}
+   // Changing the gripping hand should not reverse the existing leg choreography.
+   if(rig.swingLegSide>0){Object.assign(target,{ll:a.ll,rl:a.rl,lk:a.lk,rk:a.rk});}
+   else {Object.assign(target,{ll:-a.rl,rl:-a.ll,lk:-a.rk,rk:-a.lk});}
+   const sway=.045*energy*Math.sin(time*4.2);
+   target.ll+=sway-.16*swingTrail;target.rl-=sway*.73+.16*swingTrail;
  }
  if(state==='soar'){
     // Several release / launched poses inspired by the user's references.
@@ -3633,32 +3614,36 @@ function drawRig(x,y){
       target.lk=-.72;target.rk=.32;
     }
  }
- // Free-flight choreography: transition between asymmetric reach, scissor and controlled dive.
- // Position and velocity are not modified. Use bounded pose offsets rather than physics impulses.
- const dynamicAir=!attached&&!shooting&&!p.grounded&&!webWingsActive&&!ragdoll.active&&!flipping&&!aerialTrick&&!pullSelf&&!sling&&!currentClawAttack()&&(state==='soar'||state==='fall');
- if(dynamicAir){
-   const power=.35+.65*clamp(speed/1200,0,1),f=time*(state==='fall'?2.7:3.45);
-   const wave=Math.sin(f),cross=Math.sin(f*.83+1.5),beat=Math.sin(f*1.7+.7);
-   const spread=state==='fall'?.62:.43;
-   target.la-=power*(spread+.40*wave);target.ra+=power*(spread-.40*wave);
-   target.le-=power*(.24+.22*cross);target.re+=power*(.24-.22*cross);
-   target.ll+=power*(.68*cross+.18*beat);target.rl-=power*(.68*wave+.14*beat);
-   target.lk-=power*(.44+.48*Math.max(0,wave));target.rk+=power*(.44+.48*Math.max(0,-wave));
-   target.body+=power*(.22*wave+.10*beat);target.head+=power*.16*cross;
- }
- // Only pendulum-web releases use this high knee lift, not ground jumps or combat.
- const releaseKneeLift=!!releaseData?.swingRelease&&releaseT>=0&&releaseT<.60&&!p.grounded&&!webWingsActive&&!ragdoll.active&&!pullSelf&&!sling&&(state==='soar'||state==='fall');
+ // Hold the airborne hit pose one second longer, but never into descent.
+ // At the apex vertical velocity reaches zero; the original dive takes over.
+ const releaseHitDuration=1.78,releaseApexFade=ease(clamp(-p.vy/110,0,1));
+ const releaseKneeLift=!!releaseData?.swingRelease&&releaseT>=0&&releaseT<releaseHitDuration&&!p.grounded&&!webWingsActive&&!ragdoll.active&&!pullSelf&&!sling&&!flipping&&!currentClawAttack()&&state==='soar'&&p.vy<0;
  if(releaseKneeLift){
-    const tuck=1-ease(clamp((releaseT-.27)/.33,0,1));
-    // Both thighs swing up toward the chest and calves fold tightly underneath.
-    const highTuck={ll:-2.64,rl:2.58,lk:2.00,rk:-1.90,body:.58,la:-1.82,ra:2.10,le:-.45,re:.64,head:-.12};
-    for(const k of Object.keys(highTuck))target[k]=angleBlend(target[k],highTuck[k],tuck);
+   const style=releaseData.style??0, side=-(releaseData.grip||-1);
+   const push={body:.34,head:-.08,la:-1.75,ra:2.30,le:.20,re:-.24,ll:-.52,rl:.38,lk:.45,rk:-.52};
+   const shapes=[
+     {body:.62,head:-.14,la:-1.48,ra:2.04,le:.52,re:-.36,ll:-1.86,rl:1.08,lk:1.84,rk:-1.48},
+     {body:.56,head:-.12,la:-2.10,ra:1.32,le:.76,re:-.52,ll:-1.40,rl:1.92,lk:1.72,rk:-2.02},
+     {body:.38,head:-.08,la:-1.67,ra:1.60,le:.30,re:-.60,ll:-1.63,rl:1.44,lk:1.91,rk:-1.82}
+   ];
+   const shape=shapes[style%shapes.length];
+   const gather=ease(clamp((releaseT-.10)/.20,0,1));
+   const fade=(1-ease(clamp((releaseT-1.34)/.44,0,1)))*releaseApexFade;
+   const entry=ease(clamp(releaseT/.065,0,1));
+   for(const k of Object.keys(shape)){
+     const mirror={la:'ra',ra:'la',le:'re',re:'le',ll:'rl',rl:'ll',lk:'rk',rk:'lk'};
+     const key=side<0?(mirror[k]||k):k,sign=side<0?-1:1;
+     const value=angleBlend(push[key]*sign,shape[key]*sign,gather);
+     target[k]=angleBlend(target[k],value,fade*entry);
+   }
  }
- const rolling=!!aerialTrick&&!attached&&!shooting&&!p.grounded&&!flipping&&!webWingsActive&&!ragdoll.active&&state!=='kick'&&state!=='climb'&&!pullSelf&&!sling;
+ const rolling=!!aerialTrick&&p.vy<0&&!attached&&!shooting&&!p.grounded&&!flipping&&!webWingsActive&&!ragdoll.active&&state!=='kick'&&state!=='climb'&&!pullSelf&&!sling;
  if(rolling){
     const q=clamp((time-aerialTrick.start)/aerialTrick.duration,0,1),tuck=rollTuck(q);
     // Blend into and out of the ordinary airborne pose; knees and elbows tuck progressively.
-    const compact={body:.18,head:.62,la:-.52,ra:.52,le:1.92,re:-1.92,ll:-2.52,rl:2.52,lk:2.72,rk:-2.72};
+    const compact=aerialTrick.kind==='roll'?
+      {body:.35,head:.30,la:-1.42,ra:1.02,le:.90,re:-1.50,ll:-1.76,rl:1.30,lk:1.72,rk:-1.92}:
+      {body:.18,head:.62,la:-.52,ra:.52,le:1.92,re:-1.92,ll:-2.30,rl:2.16,lk:2.35,rk:-2.24};
     for(const k of Object.keys(compact))target[k]=angleBlend(target[k],compact[k],tuck);
     if(q>=1){rig.rot=aerialTrick.baseRot;aerialTrick=null;}
  }else if(aerialTrick){rig.rot=rig.lastRot??rig.rot;aerialTrick=null;}
@@ -3678,24 +3663,61 @@ function drawRig(x,y){
  if(leanFalling){const u=clamp((time-leanDiveStart)/.96,0,1);target.body=.25;target.la=-.72+.5*u;target.ra=.72-.5*u;target.le=-.1;target.re=.1;target.ll=-.12;target.rl=.12;target.lk=-.12;target.rk=.12;}
  if(clawPose()<0){target.body=.65;target.la=-1.9;target.ra=1.9;target.le=-1.7;target.re=1.7;target.ll=-1.25;target.rl=1.25;target.lk=2;target.rk=-2;}
  if(!rig.pose)rig.pose={...target};
- const blend=1-Math.exp(-STEP*(state==='prepare'?24:rolling?33:releaseKneeLift?30:flipping?22:attached?19:(state==='kick'?35:state==='ragdoll'?9:state==='soar'?15:12)));
+ const animDelta=time-(rig.poseClock??time-STEP);
+ const animDt=swingPose||releaseKneeLift||rolling?(animDelta<0?STEP:clamp(animDelta,0,.05)):STEP;rig.poseClock=time;
+ const blend=1-Math.exp(-animDt*(state==='prepare'?24:rolling?33:releaseKneeLift?30:flipping?22:attached?19:(state==='kick'?35:state==='ragdoll'?9:state==='soar'?15:12)));
  for(const k of Object.keys(target))rig.pose[k]=angleBlend(rig.pose[k],target[k],blend);
- const pose=rig.pose;
+ // Emotes are a render-only overlay. Keep the underlying rig, rope,
+ // collision body, timers, and all velocities exactly as they were.
+ let pose=rig.pose;
+ if(swingPose){
+   pose={...rig.pose};
+   const age=Math.max(0,time-(web.attachedAt??time));
+   const phase=age*3.7,energy=clamp(speed/1500,0,1);
+   const strength=ease(clamp(age/.18,0,1))*(.42+.58*energy);
+   const variation=Math.abs(Math.floor((web.attachedAt??0)*10+web.x*.013))%3;
+   const sweep=Math.sin(phase),counter=Math.sin(phase*.83+1.2);
+   const rise=ease(clamp(-p.vy/600,0,1));
+   const armKey=swingGrip<0?'ra':'la',elbowKey=swingGrip<0?'re':'le';
+   const side=swingGrip<0?1:-1;
+   // Free hand sweeps outward, reaches ahead and relaxes in different arcs.
+   const reach=[.34,.60,.22][variation],fold=[.20,.32,.46][variation];
+   pose[armKey]+=side*strength*(reach*sweep+.22*rise);
+   pose[elbowKey]-=side*strength*(fold*counter-.12*rise);
+   // Knees and ankles follow a staggered rhythm instead of locking together.
+   pose.ll+=strength*(.31*counter+.16*rise);
+   pose.rl-=strength*(.29*sweep-.11*rise);
+   pose.lk+=strength*(.23*sweep+.09*counter);
+   pose.rk-=strength*(.24*counter-.08*sweep);
+   pose.body+=.09*strength*counter;pose.head+=.08*strength*sweep;
+ }
  // Full rotation is continuous rather than passing through a shortest-angle interpolation,
  // which previously cancelled the front flip. Body orientation follows velocity after the flip.
  let desiredRot;
  if(webWingsActive&&!p.grounded)desiredRot=Math.PI*.5+clamp(Math.atan2(p.vy,Math.max(1,p.vx)),-.25,.25);
  else if(openingLean)desiredRot=.95*clamp((time-openingLean.start)/openingLean.duration,0,1);else if(leanFalling)desiredRot=.95+1.80*ease(clamp((time-leanDiveStart)/.96,0,1));else if(p.grounded)desiredRot=0;
+ else if(swingPose){
+   const ropeHeading=Math.atan2(web.x-p.x,p.y-web.y);
+   // Upper body hangs towards the rope; inertia creates a measured angular lag.
+   // Keep some radial alignment, but let the hips trail the grip as
+   // momentum builds. The actual web-hand reach is solved separately below.
+   desiredRot=clamp(ropeHeading,-1.5,1.5)*.26+swingTrail;
+ }
  else if(attached)desiredRot=clamp(Math.atan2(p.vy,p.vx||1)*.44,-1.35,1.35);
- else if(falling)desiredRot=(p.vx>=0?2.75:3.50)+(dynamicAir?.20*Math.sin(time*2.7):0);
- else desiredRot=clamp(Math.atan2(p.vy,p.vx||1)*.35,-.85,.85)+(dynamicAir?.18*Math.sin(time*3.45):0);
+ else if(falling)desiredRot=p.vx>=0?2.75:3.50;
+ else desiredRot=clamp(Math.atan2(p.vy,p.vx||1)*.28,-.72,.72);
+ if(releaseKneeLift&&!rolling){
+   const from=releaseData.baseRot??rig.rot??0;
+   desiredRot=angleBlend(from,desiredRot,1-(1-ease(clamp((releaseT-.08)/.54,0,1)))*releaseApexFade);
+ }
  if(!Number.isFinite(rig.rot))rig.rot=0;
- if(rolling&&aerialTrick)rig.rot=aerialTrick.baseRot;else rig.rot=angleBlend(rig.rot,desiredRot,1-Math.exp(-STEP*(flipping?4.3:6.2)));
+ if(rolling&&aerialTrick)rig.rot=aerialTrick.baseRot;else rig.rot=angleBlend(rig.rot,desiredRot,1-Math.exp(-animDt*(flipping?4.3:6.2)));
  // Spin is additive and ends at an exact full turn; easing gives a believable tuck and extension.
  const spin=flipping?Math.PI*2*ease(flipT):0;
  const trickSpin=aerialTrick&&rolling?
    aerialTrick.direction*aerialTrick.turns*Math.PI*2*rollPhase(aerialTrick,(time-aerialTrick.start)/aerialTrick.duration):0;
- const rot=(wh?.phase==='fight'&&wh.surface?0:rig.rot+spin+trickSpin)+(goblinTakedown?.phase==='rescueWeb'?-.12:0)+(ragdoll.active?ragdoll.angle:0)+(kickAttack?clamp(Math.atan2(vulture.y-p.y,vulture.x-p.x)*.45,-1.3,1.3):0);
+ const baseRenderRot=(wh?.phase==='fight'&&wh.surface?0:rig.rot+spin+trickSpin)+(goblinTakedown?.phase==='rescueWeb'?-.12:0)+(ragdoll.active?ragdoll.angle:0)+(kickAttack?clamp(Math.atan2(vulture.y-p.y,vulture.x-p.x)*.45,-1.3,1.3):0);
+ const rot=baseRenderRot;
  const chest={x:0,y:-13},abdomen={x:Math.sin(pose.body)*2.0,y:-1};
  const hip={x:Math.sin(pose.body)*3.0,y:9};
  const lShould={x:-5,y:-13},rShould={x:5,y:-13};
@@ -3762,6 +3784,15 @@ function drawRig(x,y){
  if(slingAnchors?.length){
    leftArm=reachSlingshotArm(lShould,slingAnchors[0],.24);
    rightArm=reachSlingshotArm(rShould,slingAnchors[slingAnchors.length-1],-.24);
+ }else if(swingPose&&time>=shotAimUntil){
+   // Keep the gripping wrist pointing at the real web anchor, with a slight elbow bend.
+   const isLeft=swingGrip<0,shoulder=isLeft?lShould:rShould;
+   const load=clamp(speed/1400,0,1),bend=(isLeft?1:-1)*(.46-.32*load);
+   const dx=web.x-p.x,dy=web.y-p.y,ca=Math.cos(rot),sa=Math.sin(rot);
+   const pointing=Math.atan2(dx*ca+dy*sa-shoulder.x,-dx*sa+dy*ca-shoulder.y);
+   const gripArm=bone(shoulder,14,14,pointing-bend*.5,bend,4.8,BLUE,pal.lower);
+   if(isLeft){leftArm=gripArm;rightArm=bone(rShould,14,14,pose.ra,pose.re,4.8,BLUE,pal.lower);}
+   else {rightArm=gripArm;leftArm=bone(lShould,14,14,pose.la,pose.le,4.8,BLUE,pal.lower);}
  }else{
  leftArm=bone(lShould,14,14,pose.la,pose.le,4.8,BLUE,pal.lower);
  if(time<shotAimUntil&&!kickAttack&&!ragdoll.active){
@@ -3810,8 +3841,9 @@ function drawRig(x,y){
  function world(pt){return {x:x+Math.cos(rot)*pt.x-Math.sin(rot)*pt.y,y:y+offY+Math.sin(rot)*pt.x+Math.cos(rot)*pt.y}}
  let hand=world(leftArm.end);
  const anchor=web||extending;
- if(anchor){ const other=world(rightArm.end),q={x:anchor.x-camX,y:anchor.y-camY}; if(Math.hypot(other.x-q.x,other.y-q.y)<Math.hypot(hand.x-q.x,hand.y-q.y)) hand=other; }
- coopPose={rot,offY,head:(pose.head||0)*.55,chest,abdomen,hip,arms:[[lShould,leftArm.elbow,leftArm.end],[rShould,rightArm.elbow,rightArm.end]],legs:[[lHip,leftLeg.elbow,leftLeg.end],[rHip,rightLeg.elbow,rightLeg.end]]};c.restore();rig.lastRot=rot; rig.hand=hand;rig.leftHand=world(leftArm.end);rig.rightHand=world(rightArm.end);rig.head=world({x:0,y:-29}); rig.lastState=state; return hand;
+ if(swingPose&&time>=shotAimUntil){hand=world(swingGrip<0?leftArm.end:rightArm.end);}
+ else if(anchor){ const other=world(rightArm.end),q={x:anchor.x-camX,y:anchor.y-camY}; if(Math.hypot(other.x-q.x,other.y-q.y)<Math.hypot(hand.x-q.x,hand.y-q.y)) hand=other; }
+ coopPose={rot,offY,head:(pose.head||0)*.55,chest,abdomen,hip,arms:[[lShould,leftArm.elbow,leftArm.end],[rShould,rightArm.elbow,rightArm.end]],legs:[[lHip,leftLeg.elbow,leftLeg.end],[rHip,rightLeg.elbow,rightLeg.end]]};c.restore();rig.lastRot=baseRenderRot; rig.hand=hand;rig.leftHand=world(leftArm.end);rig.rightHand=world(rightArm.end);rig.head=world({x:0,y:-29}); rig.lastState=state; return hand;
 }
 function drawVulture(){
  if(!vulture)return;
@@ -4153,6 +4185,7 @@ if(extending){const ex=extending.x-camX,ey=extending.y-camY,xx=p.x-camX,yy=p.y-c
  <div class="state">${state}${vulture&&!vulture.defeated&&vulture.hp>0?' · VULTURE '+(Math.hypot(p.x-vulture.x,p.y-vulture.y)/PX).toFixed(0)+' m · '+(vulture.webTetherSince>=0?'WEB CUT IN '+Math.max(0,5-(time-vulture.webTetherSince)).toFixed(1)+'s':vulture.mode.toUpperCase()):(sunset?(venomChase?' · VENOM PURSUIT':' · CLIMB THE SKYSCRAPER'):venomMode?' · ELECTRO '+electro.hp+'/30 HP · '+(electroKick?'KICK INCOMING':electro.bindUntil>time?'WEB LOCK · F · '+Math.max(0,electro.bindUntil-time).toFixed(1)+'s':electro.engaged?'COMBAT':'CHASE · LAND FIRST HIT'):slingshotUnlocked?' · VULTURE APPROACHING':goblin?' · VULTURE · WEB GLIDER + F':' · VULTURE AT '+Math.max(0,(GOBLIN_TRIGGER_M-flightDistance)/1000).toFixed(2)+' km')}</div>
  <div class="value"><span>Free-fall motion</span><b>${!p.grounded&&!web?read(p.vy/PX)+' m/s ↓':'—'}</b></div>
  <div class="value"><span>Pendulum motion</span><b>${web?read(Math.abs(web.omega))+' rad/s':'—'}</b></div>
+ ${(web||extending)?'<div class="value"><span>Web length</span><b>'+read((web?activeLength:Math.hypot(p.x-extending.x,p.y-extending.y))/PX)+' m'+(extending?' · unlocked':'')+'</b></div>':''}
  <div class="value"><span>Projectile motion</span><b>${!web&&!p.grounded?read(p.vx/PX)+' / '+read(-p.vy/PX)+' m/s':'—'}</b></div>
  <div class="value"><span>Velocity</span><b>${read(speed/PX)} m/s</b></div>`;
 }
